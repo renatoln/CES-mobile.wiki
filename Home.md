@@ -3,6 +3,7 @@ Objetivo: TODO
 
 Sprint 1:
 * Líder: Emerson
+* Deadline: 8/09/2017
 * Tarefas:
   * Definir Modelo de dados
   * Fazer projeto de interface do mobile
