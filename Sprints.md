@@ -1,4 +1,4 @@
-[Home](https://github.com/renatoln/CES/wiki)
+[[Home](https://github.com/renatoln/CES/wiki)]
 
 ## Sprint 1:
 
