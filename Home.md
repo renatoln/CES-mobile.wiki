@@ -2,7 +2,7 @@ Bem vindo a wiki do **CES**!
 
 Objetivo: O **CES** é um sistema mobile para **C**ontrole de **E**ntrada e **S**aída de Objetos (e.g., chaves, multimídias)
 
-Descrição: o projeto está sendo desenvolvido no contexto de uma disciplina de [ADS/IFBA](http://ads.ifba.edu.br/INF022) utilizando QML e DJango. Cada _sprint_ tem um líder que fica responsável por gerenciar as atividades do sprint entre os demais participantes.
+Descrição: o projeto está sendo desenvolvido no contexto de uma disciplina de [ADS/IFBA](http://ads.ifba.edu.br/INF022) utilizando Qt/QML e DJango. Cada _sprint_ tem um líder que fica responsável por gerenciar as atividades do sprint entre os demais participantes.
 
 Sprint 1:
 * Líder: Emerson
