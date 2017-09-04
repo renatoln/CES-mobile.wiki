@@ -1,4 +1,4 @@
-# Bem vindo a wiki do **CES**!
+## Bem vindo a wiki do **CES**!
 
 O **CES** é um sistema mobile para **C**ontrole de **E**ntrada e **S**aída de Objetos (e.g., chaves, multimídias)
 
