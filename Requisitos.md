@@ -11,6 +11,7 @@
    * Adicionar permissão Objeto x Usuário
    * Confirmar Retirada
    * Confirmar Devolução
+   * Reservar objeto
    * Relatórios diversos
 * Mobile
    * Atualizar perfil
@@ -19,3 +20,4 @@
    * Transferir objeto
    * Confirmar transferência
    * Recebimento de Mensagem com movimentações realizadas
+   * Reservar objeto
