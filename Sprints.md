@@ -10,3 +10,4 @@
    * Fazer projeto de interface da aplicação web
    * definir serviços rest
    * criar repositório no github
+   * Infraestrutura
