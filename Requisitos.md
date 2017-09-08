@@ -14,10 +14,10 @@
    * Reservar objeto
    * Relatórios diversos
 * Mobile
-   * Atualizar perfil
    * Solicitar Retirada
    * Solicitar Devolução
    * Transferir objeto
    * Confirmar transferência
-   * Recebimento de Mensagem com movimentações realizadas
    * Reservar objeto
+   * Atualizar perfil
+   * Recebimento de Mensagem com movimentações realizadas
