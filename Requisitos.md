@@ -1,6 +1,14 @@
 [[Home](https://github.com/renatoln/CES/wiki)]
 
 ## Requisitos Funcionais
+* Mobile
+   * Solicitar Retirada
+   * Solicitar Devolução
+   * Transferir objeto
+   * Confirmar transferência
+   * Reservar objeto
+   * Atualizar perfil
+   * Recebimento de Mensagem com movimentações realizadas
 * Web
    * Cadastrar usuário
    * Cadastrar tipo objeto
@@ -13,11 +21,4 @@
    * Confirmar Devolução
    * Reservar objeto
    * Relatórios diversos
-* Mobile
-   * Solicitar Retirada
-   * Solicitar Devolução
-   * Transferir objeto
-   * Confirmar transferência
-   * Reservar objeto
-   * Atualizar perfil
-   * Recebimento de Mensagem com movimentações realizadas
+
