@@ -15,9 +15,9 @@
    * Cadastrar objeto
    * Cadastrar perfil usuário
    * Cadastrar admin web
-* Web Publico
    * Adicionar permissão Objeto x perfil de usuário
    * Adicionar permissão Objeto x Usuário
+* Web Publico
    * Confirmar Retirada
    * Confirmar Devolução
    * Reservar objeto
