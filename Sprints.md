@@ -11,3 +11,10 @@
    * definir serviços rest
    * criar repositório no github
    * Infraestrutura
+
+## Sprint 2:
+
+* Líder: Emanuel
+* Deadline: 23/09/2017
+* Tarefas:
+   * Implementar telas da app
