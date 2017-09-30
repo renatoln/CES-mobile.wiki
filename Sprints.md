@@ -26,4 +26,3 @@
 * Deadline: 06/10/2017
 * Tarefas:
    * Implementar telas da app usando a estrutura do Emile, com os serviços rest.
-   * usar o código que está aqui https://github.com/joseneas/CESMobile como base.
