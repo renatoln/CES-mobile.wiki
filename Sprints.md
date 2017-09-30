@@ -18,3 +18,11 @@
 * Deadline: 23/09/2017
 * Tarefas:
    * Implementar telas da app
+
+
+## Sprint 3:
+
+* Líder: Bruno
+* Deadline: 06/10/2017
+* Tarefas:
+   * Implementar telas da app usando a estrutura do Emile, com os serviços rest.
