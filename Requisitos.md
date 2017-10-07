@@ -22,3 +22,11 @@
    * Confirmar Devolução
    * Reservar objeto
    * Relatórios diversos
+
+
+* sobre operações Retirada, Devolução e Transferência
+para quase tudo na aplicação, existe uma requisição que precisa de uma resposta de um outro usuário (seja na web, seja no mobile)
+ex: 
+   * retirada, é feita uma solicitação de retirada, o módulo web deve confirmar
+   * Devolução, é feita uma solicitação de devolução, o módulo web deve confirmar
+   * Transferência, é feita uma solicitação de transferência, um outro usuário deve confirmar
