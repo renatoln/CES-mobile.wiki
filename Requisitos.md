@@ -27,9 +27,12 @@
 * sobre operações Retirada, Devolução e Transferência
 
 para quase tudo na aplicação, existe uma requisição que precisa de uma resposta de um outro usuário (seja na web, seja no mobile). para controlar isso, deve ser criado um status na movimentação
-   * retirada, é feita uma solicitação de retirada, o módulo web deve confirmar
-   * Devolução, é feita uma solicitação de devolução, o módulo web deve confirmar
-   * Transferência, é feita uma solicitação de transferência, um outro usuário deve confirmar
+   * retirada: usuário do mobile faz uma solicitação de retirada; abre uma nova movimentação e atualizada Data 'Retirada' com a data atual; seta o atributo status para 'solicitado retirada'; a app deve informar de alguma forma que a solicitação está em andamento; o módulo web deve confirmar; atualiza a movimentação com Data 'Retirada' para data atual; seta o atributo status para 'Emprestado';
+   * Devolução: usuário do mobile faz uma solicitação de devolução; abre uma nova movimentação e atualizada Data 'Devolução' com a data atual; seta o atributo status para 'Solicitado Devolução'; a app deve informar de alguma forma que a solicitação está em andamento; o módulo web deve confirmar; atualiza a movimentação com Data 'Devolucao' para data atual; seta o atributo status para 'Devolvido';
+   * Transferência: usuário do mobile faz uma solicitação de transferência de um objeto; informa qual o usuário destino; atualiza movimentação com status para 'Solicitado Transferência'; a app deve informar de alguma forma que a solicitação está em andamento; o usuário destino confirma transferência; atualiza a movimentação com Data 'Devolucao' para data atual; seta o atributo status para 'Devolvido'; abre uma nova movimentação, com usuário destino, e status para 'Emprestado'
+
+* Reserva
+   * usuário solicita uma reserva de um objeto informando data de Retirada e Data de Devolução. Deve ser verificado se o objeto está disponível no período.
 
 * status da movimentação
 
