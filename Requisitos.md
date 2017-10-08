@@ -30,9 +30,7 @@ para quase tudo na aplicação, existe uma requisição que precisa de uma respo
    * retirada: usuário do mobile faz uma solicitação de retirada; abre uma nova movimentação e atualizada Data 'Retirada' com a data atual; seta o atributo status para 'solicitado retirada'; a app deve informar de alguma forma que a solicitação está em andamento; o módulo web deve confirmar; atualiza a movimentação com Data 'Retirada' para data atual; seta o atributo status para 'Emprestado';
    * Devolução: usuário do mobile faz uma solicitação de devolução; abre uma nova movimentação e atualizada Data 'Devolução' com a data atual; seta o atributo status para 'Solicitado Devolução'; a app deve informar de alguma forma que a solicitação está em andamento; o módulo web deve confirmar; atualiza a movimentação com Data 'Devolucao' para data atual; seta o atributo status para 'Devolvido';
    * Transferência: usuário do mobile faz uma solicitação de transferência de um objeto; informa qual o usuário destino; atualiza movimentação com status para 'Solicitado Transferência'; a app deve informar de alguma forma que a solicitação está em andamento; o usuário destino confirma transferência; atualiza a movimentação com Data 'Devolucao' para data atual; seta o atributo status para 'Devolvido'; abre uma nova movimentação, com usuário destino, e status para 'Emprestado'
-
-* Reserva
-   * usuário solicita uma reserva de um objeto informando data de Retirada e Data de Devolução. Deve ser verificado se o objeto está disponível no período.
+   * Reserva: usuário solicita uma reserva de um objeto informando data de Retirada e Data de Devolução. Deve ser verificado se o objeto está disponível no período.
 
 * status da movimentação
 
