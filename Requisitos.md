@@ -42,13 +42,15 @@ para quase tudo na aplicação, existe uma requisição que precisa de uma respo
 
 4 - Devolvido (Atualiza data Devolução)
 
-5 - Solicitado Transferência
+5 - Solicitado Transferência (para usuário origem)
 
-6 - Transferência confirmada (Atualiza data Devolução)
+6 - Transferencia pendente (para o usuário destino)
 
-7 - Solicitado Reserva (Atualiza data Reserva)
+7 - Transferência confirmada (Atualiza data Devolução)
 
-8 - Reserva confirmada (Atualiza data Reserva)
+8 - Solicitado Reserva (Atualiza data Reserva)
+
+9 - Reserva confirmada (Atualiza data Reserva)
 
 Importante: quem muda o status para os valores 2, 4, e 6 é a aplicação web, então não precisamos nos preocupar em atualizar isso do lado mobile. Entretanto, a app precisa entender esses diferentes status para poder mostrar isso para o usuário. 
 Exemplo: o usuário vai solicitar uma retirada, então deve ser enviado a requisição para o servidor rest específico. o status muda para 1, a data de retirada é atualizada. A aplicação web vai confirmar a retirada, mudando status para 2, e atualizando a data retirada. A gente não vai precisar fazer essa parte da web, para testar no mobile, basta mudar o status. Quando o status for diferente deve mostrar algo diferente na APP
