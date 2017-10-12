@@ -56,49 +56,56 @@ Exemplo: o usuário vai solicitar uma retirada, então deve ser enviado a requis
 ### Detalhes dos principais serviços REST
 =========
 
-*Solicitar um objeto:*
-1. Verificar se o Objeto.status está disponível
-2. Se tiver, verificar se tem alguma reserva naquele horário (se (Movimentacao.status == 8 AND (dataAtual BETWEEN [Movimentacao.reserva,  Movimentacao.reserva + 10 min])))
-3. Se ok, abrir uma nova movimentação. Setar Movimentacao.Retirada = dataAtaul e Movimentacao.status = 1 (solicitado). Setar Objeto.status = 2 (pendente)
+**Solicitar um objeto:**
 
-*Para confirmar a retirada, do lado do Admin-WEB (confirmação):*
+1. Verificar se o Objeto.status está disponível
+2. Se tiver, verificar se tem alguma reserva naquele horário (se (Movimentacao.status == 8 AND (datahoraAtual BETWEEN [Movimentacao.reserva,  Movimentacao.reserva + 10 min])))
+3. Se ok, abrir uma nova movimentação. Setar Movimentacao.Retirada = datahoraAtual e Movimentacao.status = 1 (solicitado). Setar Objeto.status = 2 (pendente)
+
+**Para confirmar a retirada, do lado do Admin-WEB (confirmação):**
+
 4. Mudar Movimentacao.status = 2 (retirado)
 5. Mudar Objeto.status = 3 (indisponível)
 
 =========
 
-Solicitar devolução:
-1. Alterar a data de devolução
-2. Movimentação status (3 solicitada devolução)
+**Solicitar devolução:**
 
-Admin-WEB (confirmação):
-3. Mudar o status da movimentação para 4 (devolvido)
-4. Mudar o status do objeto (disponível)
+1. Alterar a data Movimentacao.Devolucao
+2. Mudar Movimentacao.status = 3 (solicitada devolução)
 
-=========
+**Para confirmar a devolução, do lado do Admin-WEB (confirmação):**
 
-Transferência de um objeto:
-1. Verificar se tem uma reserva naquele horário (se datahora atual + 10min e não é o usuário destinatário)
-2. Criar uma transferência com o id_movimentacao, usuario_id (destino)
-3. Movimentação origem (status 5, solicitado transferência)
-4. Cria uma movimentação com o usuário destino e status 6 (transferência pendente)
-5. Inserir na tabela transferência a movimentação destino
+3. Mudar Movimentacao.status = 4 (devolvido)
+4. Mudar Objeto.status = 1 (disponível)
 
 =========
 
-Confirmação de transferência (após o mobile confirmar)
+**Transferência de um objeto:**
+
+1. Verificar se tem uma reserva naquele horário (se 
+(Movimentacao.status == 8 AND (datahoraAtual BETWEEN [Movimentacao.reserva,  Movimentacao.reserva + 10 min]) AND Movimentacao.usuario_id != UsuarioDestino))
+Se ok... 
+2. Mudar Movimentação origem (status = 5 (solicitado transferência))
+3. criar uma Movimentação com os dados do usuário destino (Setar Movimentacao.Retirada, Movimentacao.status = 6 (transferência pendente))
+4. Criar uma transferência com o id_movimentacao da origem e do destino
+
+=========
+
+**Confirmação de transferência (após o Usuario Destino do mobile confirmar)**
+
 1. Fechar movimentação do usuário origem, status 7 e data de devolução
-2. Muda o status da movimentação de destino para emprestado, data de retirada
+2. Muda o status da movimentação de destino para emprestado
 
 =========
 
-Cancelar transferência:
+**Cancelar transferência:**
 1. Remover o registro de transferência
 2. Deletar a movimentação do usuário destino
 3. Retornar a movimentação de origem para o status anterior (emprestado)
 
 =========
 
-Solicitar reserva:
-1. Verificar se o objeto tem alguma reserva naquele horário (com status 8)
+**Solicitar reserva:**
+1. Verificar se o objeto esta disponível, ou se tem alguma reserva naquele horário (com status 8)
 2. Criar uma movimentação com o status 8, data da retirada
