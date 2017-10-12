@@ -48,9 +48,57 @@ para quase tudo na aplicação, existe uma requisição que precisa de uma respo
 
 7 - Transferência confirmada (Atualiza data Devolução)
 
-8 - Solicitado Reserva (Atualiza data Reserva)
-
-9 - Reserva confirmada (Atualiza data Reserva)
+8 - Reservado (Atualiza data Reserva)
 
 Importante: quem muda o status para os valores 2, 4, e 6 é a aplicação web, então não precisamos nos preocupar em atualizar isso do lado mobile. Entretanto, a app precisa entender esses diferentes status para poder mostrar isso para o usuário. 
 Exemplo: o usuário vai solicitar uma retirada, então deve ser enviado a requisição para o servidor rest específico. o status muda para 1, a data de retirada é atualizada. A aplicação web vai confirmar a retirada, mudando status para 2, e atualizando a data retirada. A gente não vai precisar fazer essa parte da web, para testar no mobile, basta mudar o status. Quando o status for diferente deve mostrar algo diferente na APP
+
+### Detalhes dos principais serviços REST
+=========
+
+*Solicitar um objeto:*
+1. Verificar se o Objeto.status está disponível
+2. Se tiver, verificar se tem alguma reserva naquele horário (se (Movimentacao.status == 8 AND (dataAtual BETWEEN [Movimentacao.reserva,  Movimentacao.reserva + 10 min])))
+3. Se ok, abrir uma nova movimentação. Setar Movimentacao.Retirada = dataAtaul e Movimentacao.status = 1 (solicitado). Setar Objeto.status = 2 (pendente)
+
+*Para confirmar a retirada, do lado do Admin-WEB (confirmação):*
+4. Mudar Movimentacao.status = 2 (retirado)
+5. Mudar Objeto.status = 3 (indisponível)
+
+=========
+
+Solicitar devolução:
+1. Alterar a data de devolução
+2. Movimentação status (3 solicitada devolução)
+
+Admin-WEB (confirmação):
+3. Mudar o status da movimentação para 4 (devolvido)
+4. Mudar o status do objeto (disponível)
+
+=========
+
+Transferência de um objeto:
+1. Verificar se tem uma reserva naquele horário (se datahora atual + 10min e não é o usuário destinatário)
+2. Criar uma transferência com o id_movimentacao, usuario_id (destino)
+3. Movimentação origem (status 5, solicitado transferência)
+4. Cria uma movimentação com o usuário destino e status 6 (transferência pendente)
+5. Inserir na tabela transferência a movimentação destino
+
+=========
+
+Confirmação de transferência (após o mobile confirmar)
+1. Fechar movimentação do usuário origem, status 7 e data de devolução
+2. Muda o status da movimentação de destino para emprestado, data de retirada
+
+=========
+
+Cancelar transferência:
+1. Remover o registro de transferência
+2. Deletar a movimentação do usuário destino
+3. Retornar a movimentação de origem para o status anterior (emprestado)
+
+=========
+
+Solicitar reserva:
+1. Verificar se o objeto tem alguma reserva naquele horário (com status 8)
+2. Criar uma movimentação com o status 8, data da retirada
