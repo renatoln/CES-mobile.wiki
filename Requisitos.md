@@ -102,7 +102,7 @@ Se ok...
 **Cancelar transferência:**
 1. Remover o registro de transferência
 2. Deletar a movimentação do usuário destino
-3. Retornar a movimentação de origem para o status anterior (emprestado)
+3. Retornar a movimentação de origem para o status anterior (emprestado), remover data de devolução
 
 =========
 
