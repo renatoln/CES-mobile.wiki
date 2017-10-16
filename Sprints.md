@@ -26,3 +26,10 @@
 * Deadline: 06/10/2017
 * Tarefas:
    * Implementar telas da app usando a estrutura do Emile, com os serviços rest.
+
+## Sprint 4:
+
+* Líder: Flávia
+* Deadline: 25/10/2017
+* Tarefas:
+   * Entregar uma versão funcional do requisito sendo implementado
