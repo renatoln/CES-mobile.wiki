@@ -33,3 +33,11 @@
 * Deadline: 25/10/2017
 * Tarefas:
    * Entregar uma versão funcional do requisito sendo implementado
+
+## Sprint 5:
+
+* Líder: Gleydson
+* Deadline: 01/11/2017
+* Tarefas:
+   * Entregar a versão final do projeto
+   * corrigir bugs identificados no último sprint
